@@ -4,7 +4,14 @@ from utils.feature_extraction import extract_features
 
 app = Flask(__name__)
 
-model = pickle.load(open("model/phishing_model.pkl", "rb"))
+import os
+import pickle
+
+# Get the directory where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "model", "phishing_model.pkl")
+
+model = pickle.load(open(model_path, "rb"))
 
 @app.route("/", methods=["GET", "POST"])
 def home():
